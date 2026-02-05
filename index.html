@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NANS Online Banking</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1><span class="logo-nans">NANS</span> Online Banking</h1>
+    <span class="tagline">Secure • Reliable • Digital</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <h2>Welcome to NANS Bank</h2>
+      <p>Your secure financial journey begins here.</p>
+    </div>
+    <div class="hero-globe">
+      <div class="globe"></div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTH -->
+<section id="auth" class="main">
+
+  <div class="card">
+    <h2>Register</h2>
+    <input id="regName" placeholder="Full Name">
+    <input id="regEmail" placeholder="Email">
+    <input id="regPass" type="password" placeholder="Create Password (min 8 chars)">
+    <input id="regPassConfirm" type="password" placeholder="Password (min 8 chars)">
+    <button class="btn-primary" onclick="register()">Create Account</button>
+  </div>
+
+  <div class="card">
+    <h2>Login</h2>
+    <input id="loginEmail" placeholder="Email">
+    <input id="loginPass" type="password" placeholder="Password">
+    <button class="btn-login" onclick="login()">Login Securely</button>
+    <button class="link-btn" onclick="forgotPassword()">Forgot Password? 🔒</button>
+  </div>
+
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="dashboard hidden">
+  <div class="card">
+    <h2>Account Dashboard</h2>
+    <div class="info">This ensures only authorized users access banking services.</div>
+
+    <div class="account-details">
+      <p><strong>Account Holder:</strong> <span id="userName"></span></p>
+      <p><strong>Account Number:</strong> <span id="accNo"></span></p>
+      <p class="balance-display"><strong>Available Balance:</strong> ₹<span id="balance"></span></p>
+    </div>
+
+    <nav id="nav">
+      <button onclick="showTransfer()">Transfer</button>
+      <button onclick="showTransactions()">Transactions</button>
+      <button onclick="showProfile()">Profile</button>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </nav>
+  </div>
+</section>
+
+<!-- TRANSFER -->
+<section id="transfer" class="dashboard hidden">
+  <div class="card">
+    <button class="back-btn" onclick="showDashboard()">← Back</button>
+    <h2>Money Transfer</h2>
+    <input id="toAcc" placeholder="Receiver Account Number">
+    <input id="amount" type="number" placeholder="Transfer Amount">
+    <button class="btn-primary" onclick="transferMoney()">Confirm Transfer</button>
+    <p id="transferMsg"></p>
+  </div>
+</section>
+
+<!-- TRANSACTIONS -->
+<section id="transactions" class="dashboard hidden">
+  <div class="card">
+    <button class="back-btn" onclick="showDashboard()">← Back</button>
+    <h2>Transaction History</h2>
+    <ul id="txList"></ul>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="dashboard hidden">
+  <div class="card">
+    <button class="back-btn" onclick="showDashboard()">← Back</button>
+    <h2>Profile Management</h2>
+    <input id="newName" placeholder="Update Name">
+    <input id="newPass" type="password" placeholder="New Password">
+    <button class="btn-primary" onclick="updateProfile()">Save Changes</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h4>NANS Bank</h4>
+      <p>Financial District, Mumbai – 400001<br>
+      Email: support@nansbank.com</p>
+    </div>
+    <div>
+      <h4>Customer Care</h4>
+      <p>1800-900-6267<br>+91 22 4567 8900</p>
+    </div>
+    <div>
+      <h4>Security Notice</h4>
+      <p>We never ask for OTP, PIN or passwords.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
